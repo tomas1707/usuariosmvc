@@ -28,6 +28,7 @@ class UsuarioController {
     }
 
     public function crear():void {
+        /*
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $nombre = $_POST['nombre'] ?? '';
             $email = $_POST['email'] ?? '';
@@ -38,9 +39,13 @@ class UsuarioController {
             header("Location: index.php");
             exit;
         }
+            */
+        $usuario=$_POST['usuario'];
+        $this->modelo->guardar($usuario,$_POST['correo']);
+        header('Location: ?menu=index');
     }
 
-    public function borrar(int $id): void {
+    public function eliminar(int $id): void {
         if ($id) {
             $this->modelo->eliminar($id);
         }
@@ -50,6 +55,7 @@ class UsuarioController {
 
   
     public function editar(int $id):void {
+        /*
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $nombre = $_POST['nombre'] ?? '';
             $email = $_POST['email'] ?? '';
@@ -70,6 +76,16 @@ class UsuarioController {
         }
     
         include 'views/editUsuario.php';
+        */
+
+
+        $resultado=$this->modelo->ConsularPorId($_GET['id']);
+        include 'views/editUsuario.php';
+    }
+
+    public function EditarFila($id,$nombre,$email){
+        $this->modelo->actualizar($id, $nombre, $email);
+        header('Location: index.php');
     }
 }
 

@@ -23,7 +23,7 @@ class Usuario {
         return $stmt->execute([$id]);
     }
 
-    public function obtenerPorId($id) {
+    public function ConsularPorId($id) {
         $sql = "SELECT * FROM usuarios WHERE id = ?";
         $stmt = $this->db->prepare($sql);
         $stmt->execute([$id]);

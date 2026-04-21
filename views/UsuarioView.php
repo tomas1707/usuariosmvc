@@ -1,8 +1,8 @@
 <h1>Gestión de Usuarios</h1>
 
-<form action="index.php?action=crear" method="POST">
-    <input type="text" name="nombre" placeholder="Nombre" required>
-    <input type="email" name="email" placeholder="Email" required>
+<form action="?menu=crear" method="POST">
+    <input type="text" name="usuario" placeholder="Nombre" required>
+    <input type="email" name="correo" placeholder="Email" required>
     <button type="submit">Agregar</button>
 </form>
 
@@ -18,16 +18,15 @@
         </tr>
     </thead>
     <tbody>
-        <?php foreach ($usuarios as $u): ?>
+        <?php foreach ($usuarios as $fila): ?>
         <tr>
-            <td><?= e($u['id']) ?></td>
-            <td><?= e($u['nombre']) ?></td>
-            <td><?= e($u['email']) ?></td>
+            <td><?= e($fila['id']) ?></td>
+            <td><?= e($fila['nombre']) ?></td>
+            <td><?= e($fila['email']) ?></td>
             
             <td>
-                <a href="index.php?action=editar&id=<?= $u['id'] ?>">Editar</a> | 
-                <a href="index.php?action=eliminar&id=<?= $u['id'] ?>" 
-                onclick="return confirm('¿Estás seguro?')">Eliminar</a>
+                <a href="?menu=eliminar&id=<?= $fila['id'] ?>">Eliminar</a>
+                <a href="?menu=editar&id=<?= $fila['id'] ?>">Actualizar</a>
             </td>
         </tr>
         <?php endforeach; ?>
